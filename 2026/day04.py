@@ -4,15 +4,6 @@ from itertools import cycle
 from aocd import data, submit
 
 
-def is_match(pattern, barcode):
-    for a, b in zip(cycle(pattern), barcode):
-        if b == "?":
-            continue
-        if a != b:
-            return False
-    return True
-
-
 def count_instruction(barcode):
     for window in range(1, len(barcode)):
         match = True
@@ -45,7 +36,6 @@ def count_instructions(barcodes):
     barcodes = barcodes.strip().split("\n")
     for barcode in barcodes:
         barcode_count = count_instruction(barcode)
-        print(barcode, barcode_count)
         count += barcode_count
     return count
 
