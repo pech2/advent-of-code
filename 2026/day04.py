@@ -14,64 +14,6 @@ def is_match(pattern, barcode):
 
 
 def count_instruction(barcode):
-    counter = Counter(barcode)
-    if "?" in counter:
-        del counter["?"]
-    if len(counter) < 2:
-        return 1
-
-    for instruction_length in range(len(counter), len(barcode)):
-        permutations = [[]]
-        for i in range(instruction_length):
-            new_permutations = []
-            for permutation in permutations:
-                for color in counter:
-                    new_permutations.append(permutation + [color])
-            permutations = new_permutations
-        for permutation in permutations:
-            if is_match(permutation, barcode):
-                return instruction_length
-
-    return len(barcode)
-
-
-def count_instructions(barcodes):
-    count = 0
-    barcodes = barcodes.strip().split("\n")
-    for barcode in barcodes:
-        barcode_count = count_instruction3(barcode)
-        print(barcode, barcode_count)
-        count += barcode_count
-    return count
-
-
-def count_instruction2(barcode):
-    counter = Counter(barcode)
-    if "?" in counter:
-        del counter["?"]
-    if len(counter) < 2:
-        return 1
-
-    for instruction_length in range(len(counter), len(barcode)):
-        permutations = [[]]
-        for i in range(instruction_length):
-            new_permutations = []
-            if barcode[i] == "?":
-                for permutation in permutations:
-                    for color in counter:
-                        new_permutations.append(permutation + [color])
-            else:
-                for permutation in permutations:
-                    new_permutations.append(permutation + [barcode[i]])
-            permutations = new_permutations
-        for permutation in permutations:
-            if is_match(permutation, barcode):
-                return instruction_length
-
-    return len(barcode)
-
-
-def count_instruction3(barcode):
     for window in range(1, len(barcode)):
         match = True
         for window_index in range(window + 1):
@@ -98,10 +40,20 @@ def count_instruction3(barcode):
     return len(barcode)
 
 
+def count_instructions(barcodes):
+    count = 0
+    barcodes = barcodes.strip().split("\n")
+    for barcode in barcodes:
+        barcode_count = count_instruction(barcode)
+        print(barcode, barcode_count)
+        count += barcode_count
+    return count
+
+
 def count_instructions2(barcodes):
     lines = barcodes.strip().split("\n")
     barcode = "".join(lines)
-    barcode_count = count_instruction3(barcode)
+    barcode_count = count_instruction(barcode)
     return barcode_count
 
 
