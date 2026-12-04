@@ -47,14 +47,13 @@ def count_instructions2(barcodes):
     return barcode_count
 
 
+# Part 1
 barcodes = """rgbrgbrgbr
 ?rv
 o??v???y
 ??bg?v??
 ??b?????
 ???"""
-
-# Part 1
 print(count_instructions(barcodes))
 part1 = count_instructions(data)
 print(part1)
