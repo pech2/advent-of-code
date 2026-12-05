@@ -1,9 +1,5 @@
 from aocd import data, submit
 
-"""
-[oct] [1->9] [*9] [*5] [/3] [6] [bksp] [9] [0->2]
-"""
-
 
 def at_most_three():
     nums = set()
